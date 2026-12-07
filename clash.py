@@ -84,7 +84,7 @@ CLAN_DISPLAY_NAME: str = "В.К.Л"
 _CLAN_NAME_CACHED: str | None = None
 _CLAN_WARLEAGUE_CACHED: str | None = None
 
-OWNER_USER_ID: int = 7053001262
+OWNER_USER_ID: int = 8185960083
 CHAT_ID: int = -1002552886756                                                                      
 CHAT_MAIN_THREAD_ID: int = 0
 CHAT_ADMIN_THREAD_ID: int = 0                                    
