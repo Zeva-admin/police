@@ -37,6 +37,7 @@ from aiogram.types import (
     WebAppInfo,
 )
 from PIL import Image, ImageDraw, ImageFont
+from settings import load_settings
 
 try:
     import clashapi 
@@ -72,20 +73,22 @@ def _load_local_env(filename: str = ".env") -> None:
 
 _load_local_env()
 
+_SETTINGS = load_settings()
+
 TELEGRAM_BOT_TOKEN: str = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
 
 CLASH_EMAIL: str = (os.environ.get("CLASH_EMAIL") or "").strip()
 CLASH_PASSWORD: str = (os.environ.get("CLASH_PASSWORD") or "").strip()
 
-CLAN_TAG: str = "#2GYQ8VJV2"
+CLAN_TAG: str = _SETTINGS.clan_tag
 
-CLAN_DISPLAY_NAME: str = "В.К.Л"
+CLAN_DISPLAY_NAME: str = _SETTINGS.clan_display_name
 
 _CLAN_NAME_CACHED: str | None = None
 _CLAN_WARLEAGUE_CACHED: str | None = None
 
-OWNER_USER_ID: int = 8185960083
-CHAT_ID: int = -1002552886756                                                                      
+OWNER_USER_ID: int = _SETTINGS.owner_user_id
+CHAT_ID: int = _SETTINGS.chat_id
 CHAT_MAIN_THREAD_ID: int = 0
 CHAT_ADMIN_THREAD_ID: int = 0                                    
 DATABASE_URL: str = (os.environ.get("DATABASE_URL") or "").strip()                                                                             
